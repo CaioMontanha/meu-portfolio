@@ -138,11 +138,26 @@
     <script type="module" crossorigin src="./recursos/portfolio-caio.js"></script>
     <link rel="modulepreload" href="./recursos/vendor.92c357a7.js" />
     <link rel="stylesheet" href="./recursos/estilos-portfolio.css" />
+    <link rel="stylesheet" href="./recursos/lenis.css" />
   </head>
 
   <body>
     <noscript>Ative o JavaScript para usar este site.</noscript>
     <div id="root"></div>
+
+    <script src="./recursos/lenis.min.js"></script>
+    <script>
+      (() => {
+        const lenis = new window.Lenis({
+          autoRaf: true,
+          anchors: true,
+          duration: 0.85,
+          respectReducedMotion: true,
+        });
+
+        window.addEventListener('pagehide', () => lenis.destroy(), { once: true });
+      })();
+    </script>
 
     <script>
       if ('serviceWorker' in navigator) {
