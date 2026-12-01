@@ -148,14 +148,28 @@
     <script src="./recursos/lenis.min.js"></script>
     <script>
       (() => {
-        const lenis = new window.Lenis({
-          autoRaf: true,
-          anchors: true,
-          duration: 0.85,
-          respectReducedMotion: true,
+        const root = document.getElementById('root');
+        const observer = new MutationObserver(() => {
+          const wrapper = root.querySelector('.simplebar-content-wrapper');
+          const content = root.querySelector('.simplebar-content');
+
+          if (!wrapper || !content) return;
+
+          observer.disconnect();
+
+          const lenis = new window.Lenis({
+            wrapper,
+            content,
+            autoRaf: true,
+            anchors: true,
+            duration: 0.85,
+            respectReducedMotion: true,
+          });
+
+          window.addEventListener('pagehide', () => lenis.destroy(), { once: true });
         });
 
-        window.addEventListener('pagehide', () => lenis.destroy(), { once: true });
+        observer.observe(root, { childList: true, subtree: true });
       })();
     </script>
 
